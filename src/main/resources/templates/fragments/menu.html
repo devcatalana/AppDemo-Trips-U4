@@ -1,0 +1,38 @@
+<div th:fragment="menu">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" th:href="@{/}">
+                AppTrips
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarTrips"
+                    aria-controls="navbarTrips" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarTrips">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/}">Inicio</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/tabla}">Tabla</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/trips/create}">Nuevo Trip</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/categorias/index}">Categorías</a>
+                    </li>
+                </ul>
+
+                <span class="navbar-text text-light">
+                    Proyecto Spring Boot + Thymeleaf
+                </span>
+            </div>
+        </div>
+    </nav>
+</div>

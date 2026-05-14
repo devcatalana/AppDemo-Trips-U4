@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Inicio - AppTrips</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+
+<body>
+
+    <div th:replace="fragments/menu :: menu"></div>
+
+    <div class="container mt-4">
+
+        <!-- Encabezado -->
+        <div class="d-flex align-items-center justify-content-between mb-4">
+            <div class="d-flex align-items-center gap-3">
+                <img th:src="@{/images/logo.png}" alt="Logo" width="70">
+                <div>
+                    <h1 class="m-0">AppTrips</h1>
+                    <p class="text-muted m-0">Explora destinos y experiencias</p>
+                </div>
+            </div>
+
+            <div class="d-flex gap-2">
+                <a class="btn btn-outline-primary btn-sm" th:href="@{/tabla}">Ver tabla</a>
+                <a class="btn btn-outline-success btn-sm" th:href="@{/categorias/index}">Categorías</a>
+                <a class="btn btn-primary btn-sm" th:href="@{/trips/create}">Nuevo Trip</a>
+            </div>
+        </div>
+
+        <!-- Título -->
+        <div class="mb-4">
+            <h2 class="fw-bold">Trips disponibles</h2>
+            <p class="text-muted">Selecciona un trip para ver más detalles.</p>
+        </div>
+
+        <!-- Mensaje si no hay trips -->
+        <div th:if="${trips == null || #lists.isEmpty(trips)}" class="alert alert-warning">
+            No hay trips disponibles en este momento.
+        </div>
+
+        <!-- Cards dinámicas -->
+        <div class="row g-4" th:if="${trips != null && !#lists.isEmpty(trips)}">
+            <div class="col-md-6 col-lg-4" th:each="trip : ${trips}">
+                <div class="card h-100 shadow-sm">
+
+                    <img th:src="@{'/images/' + ${trip.imagen}}" class="card-img-top" alt="Imagen del trip"
+                        style="height: 220px; object-fit: cover;">
+
+                    <div class="card-body d-flex flex-column">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <h5 class="card-title mb-0" th:text="${trip.nombre}">Nombre Trip</h5>
+
+                            <span th:if="${trip.destacado == 1}" class="badge bg-success">Destacado</span>
+                            <span th:unless="${trip.destacado == 1}" class="badge bg-secondary">Normal</span>
+                        </div>
+
+                        <p class="text-muted mb-2">
+                            Fecha:
+                            <span th:text="${#dates.format(trip.fecha, 'dd/MM/yyyy')}">01/01/2026</span>
+                        </p>
+
+                        <p class="card-text mb-2" th:text="${trip.descripcion}">
+                            Descripción del trip
+                        </p>
+
+                        <p class="mb-2">
+                            <strong>Costo:</strong>
+                            <span th:text="${trip.costo}">0.0</span>
+                        </p>
+
+                        <p class="mb-3">
+                            <strong>Calificación:</strong>
+                            <span th:text="${trip.calificacion}"
+                                th:classappend="${trip.calificacion < 6} ? 'text-danger fw-bold' : 'text-success fw-bold'">
+                                0
+                            </span>
+                        </p>
+
+                        <div class="mt-auto d-flex gap-2">
+                            <a class="btn btn-success btn-sm" th:href="@{'/trips/view/' + ${trip.id}}">
+                                Ver detalles
+                            </a>
+
+                            <a class="btn btn-danger btn-sm" th:href="@{'/trips/delete?id=' + ${trip.id}}">
+                                Eliminar
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div th:replace="fragments/footer :: pie-pagina"></div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
